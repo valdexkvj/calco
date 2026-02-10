@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>CALCULARICE</title>
+        <style>
+            body { 
+                font-family: Arial, sans-serif; 
+                background:#f4f4f4;
+                padding:15px; 
+                justify-content: center;
+            }
+            .cal{
+                position: centre;
+                background-color: rgb(68, 68, 179);
+                border: 2px solid blue;
+                border-radius: 30px 30px 30px 30px;
+                display: grid;
+                grid-template-columns: repeat(1,1fr);
+                width: 25%;
+                margin: auto;
+                padding: 20px;
+                
+            }
+            .b2{
+                display: grid;
+                grid-template-columns: repeat(2,1fr);
+                padding: 20;
+            }
+            .b21{
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                padding: 15;
+                width: 100%;
+            }
+            .b22{
+                display: grid;
+                grid-template-columns: repeat(1,1fr);
+                padding: 15;
+            }
+            .b221{
+                display: grid;
+                grid-template-columns: repeat(2,1fr);
+                padding: 10;
+            }
+            .b222{
+                display: grid;
+                grid-template-columns: repeat(1,1fr);
+               
+            }
+            button{
+                border: 2px solid black;
+                border-radius: 50px 50px 50px 50px;
+                margin: 10px;
+            }
+            input{
+                background-color: rgb(11, 12, 13);
+                color: white;
+                border: 2 solid red;
+                border-radius: 10px;
+                width: auto;
+                padding: 10px;
+                text-align: right;
+            }
+            h2{
+                text-align: center;
+            }
+            .b1{
+                display: grid;
+                grid-template-columns: repeat(2,1fr);
+            }
+            .b12{
+                text-align: right;
+            }
+            .b21{
+                text-align: left;
+            }
+            button{
+                font-size: 16px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="cal">
+            <h2>kvj-cal</h2>
+            
+            <input id="ecran" type="text" disabled>
+
+            <div class="b1">
+                <div class="b11"><button onclick="efface1()" id="c1"><-</button></div>
+                <div class="b12"><button onclick="efface()" id="c2">c</button></div>
+            </div>
+            <div class="b2">
+                <div class="b21">
+                    <button onclick="effectuer('7')" >7</button>
+                    <button onclick="effectuer('8')">8</button>
+                    <button onclick="effectuer('9')">9</button>
+                    <button onclick="effectuer('4')">4</button>
+                    <button onclick="effectuer('5')">5</button>
+                    <button onclick="effectuer('6')">6</button>
+                    <button onclick="effectuer('1')">1</button>
+                    <button onclick="effectuer('2')">2</button>
+                    <button onclick="effectuer('3')">3</button>
+                    <button onclick="effectuer('0')">0</button>
+                    <button onclick="effectuer('(')">(</button>
+                    <button onclick="operateur(')')">)</button>
+                    
+                </div>
+                <div class="b22">
+                <div class="b221">                    
+                    <button onclick="operateur('+')" class="op">+</button> 
+                    <button onclick="operateur('-')" class="op">-</button>
+                    <button onclick="operateur('*')" class="op">*</button>
+                    <button onclick="operateur('/')" class="op">/</button>
+                    <button onclick="effectuer('.')" class="op">.</button>
+                    <button onclick="operateur('%')" class="op">%</button>
+                </div>
+                    <div class="b222">
+                        <button onclick="calcul()">=</button>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        <script>
+            let operation = '';
+            let resul = ''
+            function efface(){
+                operation = '';
+                document.getElementById("ecran").value = '0';
+            }
+            function efface1(){
+                if(operation === "erreur"){
+                    operation = '';
+                    document.getElementById("ecran").value = '0';
+                }else{
+                    operation = operation.slice(0,-1);
+                }
+                if(operation === ''){
+                    document.getElementById("ecran").value = '0';
+                }else{
+                    document.getElementById("ecran").value = operation;
+                }
+                
+            }
+
+            function operateur(val){
+                if(operation === "erreur"){
+                    operation = '';
+                }
+                if(resul != ''){
+                    operation = resul;
+                    resul = '';
+                }
+                operation += val;
+                document.getElementById("ecran").value = operation;
+            }
+            function effectuer(val){
+                resul = '';
+                operation += val;
+                document.getElementById("ecran").value = operation;
+            }
+            function calcul(){
+                try{
+                    let val = eval(operation);
+                    resul = val.toString();
+                    document.getElementById("ecran").value = resul;
+                }catch(e){
+                    document.getElementById("ecran").value = "erreur";
+                    resul = '';
+                }
+                operation = '';
+            }
+
+        </script>
+    </body>
+</html>
